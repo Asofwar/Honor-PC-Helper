@@ -1,10 +1,11 @@
 # Verification
 
-Run `.\build.ps1` in PowerShell with the .NET 10 SDK. Each build runs the logic tests. Windows builds also run the WinForms checks in Russian, English and Simplified Chinese before packaging. You can run the suites independently.
+Run `.\build.ps1` in PowerShell with the .NET 10 SDK. Each build runs the logic tests. Windows builds also run the WinForms checks in Russian, English and Simplified Chinese before packaging. The packaged executable is passed through the app’s own update validator. You can run the suites independently.
 
 ```powershell
 dotnet test tests/Logic/Logic.csproj -c Release
 dotnet run --project tests/WindowsSmoke -c Release -- --no-capture ru-RU
+dotnet run --project tests/WindowsSmoke -c Release -- --verify-package dist/HonorPCHelper.exe
 ```
 
 **Logic** links the production source files into a cross-platform test project. The test doubles replace the Windows registry, task scheduler, WMI and display driver. Tests exercise recovery after sleep, power changes, charging, profile selection, settings validation, graph history and the release channel.

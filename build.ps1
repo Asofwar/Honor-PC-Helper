@@ -40,4 +40,8 @@ if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)" }
 $exe = Join-Path $output 'HonorPCHelper.exe'
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash.ToLowerInvariant()
 "$hash  HonorPCHelper.exe" | Set-Content -Encoding ASCII -Path "$exe.sha256"
+if ([System.Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
+    dotnet run --project $smoke --no-build -c Release -- --verify-package $exe
+    if ($LASTEXITCODE -ne 0) { throw "Release asset validation failed ($LASTEXITCODE)" }
+}
 Write-Host "Built $exe (SHA-256 $hash)"
