@@ -152,7 +152,7 @@ internal static class DiagnosticsService
     // discharging. Read from the standard root\wmi BatteryStatus class, which is
     // available without administrator rights, and cached briefly so repeated
     // tooltip refreshes during a hover don't re-query WMI each time.
-    private static double? ReadBatteryPowerWatts()
+    internal static double? ReadBatteryPowerWatts()
     {
         // Кэшируется и отсутствие значения: иначе на машине без батареи WMI
         // опрашивался бы при каждой перерисовке подсказки.
@@ -174,7 +174,8 @@ internal static class DiagnosticsService
                 {
                     var charge = Convert.ToInt64(item["ChargeRate"] ?? 0L);
                     var discharge = Convert.ToInt64(item["DischargeRate"] ?? 0L);
-                    result = (charge - discharge) / 1000.0;
+                    if (charge is >= 0 and < uint.MaxValue && discharge is >= 0 and < uint.MaxValue)
+                        result = (charge - discharge) / 1000.0;
                 }
                 break;
             }
