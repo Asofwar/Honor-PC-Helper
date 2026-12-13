@@ -53,7 +53,7 @@ public sealed class ProfileTests : IDisposable
         Assert.Null(_profiles.LastApplied);
         Assert.Empty(_changes);
         PrivilegedHardware.Available = true;
-        await _profiles.EvaluateAsync(rules, force: true);
+        await _profiles.EvaluateAsync(rules);
         Assert.Equal(Profile.Work, _profiles.LastApplied);
     }
 

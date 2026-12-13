@@ -88,8 +88,22 @@ internal sealed class ProfileService(
         {
             if (Stale())
                 return;
-            if (elevation == Elevation.Never && (!await Task.Run(PrivilegedHardware.AreTasksAvailable) || Stale()))
-                return;
+            if (elevation == Elevation.Never)
+            {
+                var available = await Task.Run(PrivilegedHardware.AreTasksAvailable);
+                lock (_state)
+                {
+                    if (Stale())
+                        return;
+                    if (!available)
+                    {
+                        // Another interactive control may register the task.
+                        // Recheck on the next tick without requesting elevation.
+                        _lastAutomatic = default;
+                        return;
+                    }
+                }
+            }
             var settings = ProfileSettings.For(profile);
             await PerformanceModeService.SetAsync(settings.Performance, elevation);
             if (Stale())
