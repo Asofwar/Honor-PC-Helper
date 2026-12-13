@@ -2,8 +2,8 @@
 
 [English](README.md) | [中文](README.zh.md)
 
-[![Последний релиз](https://img.shields.io/github/v/release/Wintego/Honor-PC-Helper?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C)](https://github.com/Wintego/Honor-PC-Helper/releases/latest)
-[![Загрузки](https://img.shields.io/github/downloads/Wintego/Honor-PC-Helper/total)](https://github.com/Wintego/Honor-PC-Helper/releases)
+[![Последний релиз](https://img.shields.io/github/v/release/Asofwar/Honor-PC-Helper?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C)](https://github.com/Asofwar/Honor-PC-Helper/releases/latest)
+[![Загрузки](https://img.shields.io/github/downloads/Asofwar/Honor-PC-Helper/total)](https://github.com/Asofwar/Honor-PC-Helper/releases)
 [![Платформа](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-Windows%2010%20%7C%2011%20x64-blue)](#требования)
 
 **Honor PC Helper** управляет железом ноутбука HONOR из трея Windows: ограничение заряда батареи, подсветка клавиатуры, режим производительности, частота обновления экрана, отключение дискретной видеокарты NVIDIA (эксперимент), виброотклик и краевые жесты тачпада, функциональные клавиши микрофона и камеры, обновление драйверов из каталогов HONOR. Работает напрямую через WMI-интерфейс BIOS HONOR, поэтому HONOR PC Manager не нужно ни устанавливать, ни держать запущенным.
@@ -56,7 +56,7 @@
 
 ## Установка и запуск
 
-1. Скачайте `HonorPCHelper.exe` из [последнего релиза](https://github.com/Wintego/Honor-PC-Helper/releases/latest).
+1. Скачайте `HonorPCHelper.exe` из [последнего релиза](https://github.com/Asofwar/Honor-PC-Helper/releases/latest).
 2. Запустите — установка и зависимости не нужны. Значок появится в системном трее.
 3. Нажмите на значок, чтобы открыть меню.
 

@@ -2,8 +2,8 @@
 
 [English](README.md) | [Русский](README.ru.md)
 
-[![最新版本](https://img.shields.io/github/v/release/Wintego/Honor-PC-Helper?label=%E4%B8%8B%E8%BD%BD)](https://github.com/Wintego/Honor-PC-Helper/releases/latest)
-[![下载量](https://img.shields.io/github/downloads/Wintego/Honor-PC-Helper/total)](https://github.com/Wintego/Honor-PC-Helper/releases)
+[![最新版本](https://img.shields.io/github/v/release/Asofwar/Honor-PC-Helper?label=%E4%B8%8B%E8%BD%BD)](https://github.com/Asofwar/Honor-PC-Helper/releases/latest)
+[![下载量](https://img.shields.io/github/downloads/Asofwar/Honor-PC-Helper/total)](https://github.com/Asofwar/Honor-PC-Helper/releases)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%7C%2011%20x64-blue)](#系统要求)
 
 **Honor PC Helper** 在 Windows 托盘中控制荣耀笔记本的硬件：电池充电阈值、键盘背光、性能模式、屏幕刷新率、关闭 NVIDIA 独立显卡（实验性）、触控板振动与边缘手势、麦克风与摄像头功能键，以及来自荣耀目录的驱动更新。它直接调用荣耀 BIOS 的 WMI 接口，因此荣耀电脑管家既不必安装，也不必运行。
@@ -55,7 +55,7 @@
 
 ## 安装与运行
 
-1. 从[最新发布版本](https://github.com/Wintego/Honor-PC-Helper/releases/latest)下载 `HonorPCHelper.exe`。
+1. 从[最新发布版本](https://github.com/Asofwar/Honor-PC-Helper/releases/latest)下载 `HonorPCHelper.exe`。
 2. 直接运行 —— 无需安装、无需依赖。图标会出现在系统托盘中。
 3. 点击托盘图标即可打开菜单。
 

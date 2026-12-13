@@ -2,8 +2,8 @@
 
 [Русский](README.ru.md) | [中文](README.zh.md)
 
-[![Latest release](https://img.shields.io/github/v/release/Wintego/Honor-PC-Helper?label=download)](https://github.com/Wintego/Honor-PC-Helper/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Wintego/Honor-PC-Helper/total)](https://github.com/Wintego/Honor-PC-Helper/releases)
+[![Latest release](https://img.shields.io/github/v/release/Asofwar/Honor-PC-Helper?label=download)](https://github.com/Asofwar/Honor-PC-Helper/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Asofwar/Honor-PC-Helper/total)](https://github.com/Asofwar/Honor-PC-Helper/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-blue)](#requirements)
 
 **Honor PC Helper** controls HONOR laptop hardware from the Windows tray: battery charge limit, keyboard backlight, performance mode, display refresh rate, turning the discrete NVIDIA card off (experimental), touchpad haptics and edge gestures, the microphone and camera function keys, and driver updates from HONOR's catalogs. It drives the HONOR BIOS WMI interface directly, so HONOR PC Manager does not have to be installed or running.
@@ -56,7 +56,7 @@ Developed and verified on a HONOR MagicBook Pro 14 2026 (`ZQC-P`, BIOS 1.10, Win
 
 ## Install and run
 
-1. Download `HonorPCHelper.exe` from the [latest release](https://github.com/Wintego/Honor-PC-Helper/releases/latest).
+1. Download `HonorPCHelper.exe` from the [latest release](https://github.com/Asofwar/Honor-PC-Helper/releases/latest).
 2. Run it — no installation, no dependencies. The icon appears in the system tray.
 3. Left-click or right-click the icon to open the menu.
 
