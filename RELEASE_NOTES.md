@@ -1,9 +1,13 @@
-## Honor PC Helper 1.15.0
+## Honor PC Helper 1.18.0
 
-New:
+This build combines the reliability fixes and control center changes for the Asofwar fork. It targets Windows 10 and 11 x64.
 
-- **Turn the discrete NVIDIA card off while it is idle (experimental).** Models with an NVIDIA card get a Graphics submenu: Both (the default, the card is left alone), Integrated only, and By power source - integrated only on battery, both cards on AC power. The card is turned off after 30 seconds of idle time and never while a display runs on it, such as an external monitor wired to the NVIDIA port, or in HUNTER mode. It is turned back on when the app exits, and on the next start if the app was closed unexpectedly. The submenu appears only when the firmware reports that the card can be switched on the fly. This has not been tested on real hardware with a discrete GPU yet: if you try it, please attach `%LOCALAPPDATA%\HonorPCHelper\HonorPCHelper.log` to an issue, whether it worked or not.
+- Left-click the tray icon to open the control center or start `HonorPCHelper.exe --panel`. Right-click for the original quick menu.
+- Monitor CPU and battery temperatures, fan speeds and battery power for the last five minutes. Check battery capacity, wear and cycle count when Windows reports them.
+- Set custom charge thresholds on compatible controllers. One-time full charging restores the previous limits on unplug or after 24 hours. A pending restore survives an app restart.
+- Choose Work, Gaming, Battery or Night. Switch automatically by power source and time, set refresh rates, configure keyboard lighting and adjust temporary screen warmth.
+- Assign actions to F7, F8, F10, F11 and F12. Export and import supported preferences as JSON.
+- Manual changes during wake now take priority. Driver scans refresh the installed versions and the serial number stays hidden until requested.
+- App updates use stable releases from [Asofwar/Honor-PC-Helper](https://github.com/Asofwar/Honor-PC-Helper/releases). Downloads require a matching GitHub SHA-256 digest, size and file version. Failed replacement or launch attempts trigger rollback.
 
-Changed:
-
-- Performance mode and Drivers moved to the end of the tray menu, just above Start with Windows and Exit.
+**Hardware support varies by model.** F8 sends a camera request that a driver may ignore. Cooling settings use the active Windows power plan when available. Direct fan RPM control is unavailable. The verification guide in `tests/README.md` covers the checks that require a real laptop.
