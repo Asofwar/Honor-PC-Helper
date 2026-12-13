@@ -2,7 +2,7 @@ using System.Drawing.Imaging;
 using System.Globalization;
 using HonorPCHelper;
 
-internal static class Program
+internal static partial class Program
 {
     [STAThread]
     private static int Main(string[] args)
@@ -18,9 +18,14 @@ internal static class Program
             var folder = args.FirstOrDefault();
             if (folder != null)
                 Directory.CreateDirectory(folder);
-            foreach (var dark in new[] { true, false })
-                Exercise(dark, 96, folder);
-            Exercise(true, 144, folder);
+            if (!args.Contains("--drivers"))
+            {
+                foreach (var dark in new[] { true, false })
+                    Exercise(dark, 96, folder);
+                Exercise(true, 144, folder);
+            }
+            ExerciseDrivers(folder);
+            Task.Run(ExerciseFileSave).GetAwaiter().GetResult();
             Console.WriteLine("Windows UI smoke passed.");
             return 0;
         }
