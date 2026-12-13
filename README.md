@@ -2,7 +2,7 @@
 
 [Русский](README.ru.md) | [中文](README.zh.md)
 
-[![Build 1.18.0](https://img.shields.io/badge/build-1.18.0-2667c3)](RELEASE_NOTES.md)
+[![Build 1.18.1](https://img.shields.io/badge/build-1.18.1-2667c3)](RELEASE_NOTES.md)
 [Asofwar releases](https://github.com/Asofwar/Honor-PC-Helper/releases) · [Build from source](#build-from-source)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-blue)](#requirements)
 
@@ -76,6 +76,8 @@ Interface language follows the Windows display language: English, Russian, Simpl
 The upstream author tested the original version on a MagicBook Pro 14 2026 (`ZQC-P`, BIOS 1.10). This fork’s UI tests use simulated readings. See the [hardware checklist](tests/README.md) to validate your own model.
 
 ## Install and run
+
+For the [Windows x64 installer](https://github.com/Asofwar/Honor-PC-Helper/releases/tag/installer-1.18.1), exit Honor PC Helper from the tray, run the MSI and open the desktop shortcut. Version 1.18.1 can be installed over 1.18.0. Preview builds use manual installation. For portable use, follow the steps below.
 
 1. Download `HonorPCHelper.exe` from [this fork’s releases](https://github.com/Asofwar/Honor-PC-Helper/releases) if the desired version is available. Before publication, [build it from source](#build-from-source).
 2. Run it — no installation, no dependencies. The icon appears in the system tray.

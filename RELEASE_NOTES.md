@@ -1,3 +1,11 @@
+## Honor PC Helper 1.18.1
+
+- The driver window reports HONOR driver and BIOS updates independently of the GitHub check. A slow response from GitHub no longer holds up the driver list or the refresh button.
+- The Honor PC Helper row distinguishes a missing stable release from a failed request. It shows the installed version unless a verified newer build is available.
+- Refreshing the list cancels the previous application check. A delayed response cannot replace newer results.
+
+To update the Windows x64 preview, exit from the tray and run the new MSI. The installer upgrades version 1.18.0 in place.
+
 ## Honor PC Helper 1.18.0
 
 This build combines the reliability fixes and control center changes for the Asofwar fork. It targets Windows 10 and 11 x64.

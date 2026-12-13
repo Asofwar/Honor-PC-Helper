@@ -2,7 +2,7 @@
 
 [English](README.md) | [Русский](README.ru.md)
 
-[![构建 1.18.0](https://img.shields.io/badge/build-1.18.0-2667c3)](RELEASE_NOTES.md)
+[![构建 1.18.1](https://img.shields.io/badge/build-1.18.1-2667c3)](RELEASE_NOTES.md)
 [Asofwar 发布版本](https://github.com/Asofwar/Honor-PC-Helper/releases) · [从源码构建](#从源码构建)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%7C%2011%20x64-blue)](#系统要求)
 
@@ -75,6 +75,8 @@
 上游作者在 MagicBook Pro 14 2026（`ZQC-P`，BIOS 1.10）上测试过原版。本分支使用模拟读数测试界面。请参阅[硬件检查清单](tests/README.md)确认机型兼容性。
 
 ## 安装与运行
+
+使用 [Windows x64 安装程序](https://github.com/Asofwar/Honor-PC-Helper/releases/tag/installer-1.18.1) 时，先从系统托盘退出 Honor PC Helper，再运行 MSI 并打开桌面快捷方式。可从 1.18.0 直接升级至 1.18.1。预览版需要手动安装。以下是便携版的使用方法。
 
 1. 在[本分支的发布页面](https://github.com/Asofwar/Honor-PC-Helper/releases)下载所需版本的 `HonorPCHelper.exe`。如尚未发布，可[从源码构建](#从源码构建)。
 2. 直接运行 —— 无需安装、无需依赖。图标会出现在系统托盘中。
