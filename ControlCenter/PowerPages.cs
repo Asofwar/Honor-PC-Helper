@@ -96,7 +96,7 @@ internal sealed partial class ControlCenterForm
         var card = Card(154);
         Title(card, T("Выбрать профиль", "Choose a profile", "选择配置"),
             T("Профиль меняет режим, подсветку и частоту экрана.", "A profile changes performance, keyboard light and refresh rate.", "配置可更改性能、键盘背光和刷新率。"));
-        ProfileButtons(card, 72, choices.LastProfile);
+        ProfileButtons(card, 72);
         Row(card, 112, 28, Enum.GetValues<Profile>().Select(id =>
         {
             var preset = ProfileSettings.For(id);
@@ -132,8 +132,13 @@ internal sealed partial class ControlCenterForm
         LabelAt(automatic, ":00    —", 114, 185, 68, 30);
         var end = Number(automatic, 186, 188, 92, 0, 23, rules.NightUntil, T("Конец ночи", "Night ends", "夜间结束"));
         LabelAt(automatic, ":00", 282, 185, 58, 30);
-        LabelAt(automatic, T("Ручной выбор действует до следующей смены профиля.",
-            "A manual choice lasts until the next profile change.", "手动选择会保留至下次自动切换。"), 18, 218, -174, 53, 13, false, _theme.Subtle);
+        var hint = LabelAt(automatic, "", 18, 218, -174, 53, 13, false, _theme.Subtle);
+        void UpdateHint() => hint.Text = enabled.Checked && !_history.Latest.TaskInstalled
+            ? T("Для автопрофилей включите датчики на странице «Обзор».",
+                "Enable sensors in Overview to use automatic profiles.", "在概览中启用传感器以使用自动配置。")
+            : T("Ручной выбор действует до смены питания или расписания.",
+                "A manual choice lasts until power or schedule changes.", "手动选择会保留至电源或计划变化。");
+        _refresh.Add(UpdateHint);
         var save = SaveButton(automatic, 223, () => _host.Save(prefs with
         {
             Profiles = new ProfileRules
@@ -147,6 +152,7 @@ internal sealed partial class ControlCenterForm
             night.Enabled = ac.Enabled = battery.Enabled = enabled.Checked;
             start.Enabled = end.Enabled = enabled.Checked && night.Checked;
             save.Enabled = start.Value != end.Value;
+            UpdateHint();
         }
         enabled.CheckedChanged += (_, _) => Sync();
         night.CheckedChanged += (_, _) => Sync();

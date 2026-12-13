@@ -1,14 +1,14 @@
 namespace HonorPCHelper;
 
 internal sealed record DeviceChoices(
-    Profile? LastProfile,
     bool Performance, bool Hunter, KeyboardBacklightLevel? Light, ushort Timeout,
-    int Warmth, bool? Cooling, bool? OnAc, bool Startup, string? ScreenshotTool);
+    int Warmth, bool? OnAc, bool Startup, string? ScreenshotTool);
 
 internal interface ICenterHost
 {
     SettingsBackup Settings { get; }
     DeviceChoices Choices { get; }
+    Profile? LastProfile { get; }
     IReadOnlyList<uint> RefreshRates { get; }
     Task SaveRefreshAsync(bool enabled, uint battery, uint ac, bool skipFullScreen);
     Task<Readings> SampleAsync(bool requestAccess);
@@ -22,6 +22,7 @@ internal interface ICenterHost
     Task SetKeyboardAsync(KeyboardBacklightLevel level, ushort timeout);
     Task SetPerformanceAsync(bool target);
     void SetWarmth(int value);
+    bool? ReadCooling(bool pluggedIn);
     void SetCooling(bool pluggedIn, bool active);
     void ChooseTool(string path);
     void NightLight();

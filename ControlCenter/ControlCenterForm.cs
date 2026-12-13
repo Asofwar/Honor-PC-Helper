@@ -49,9 +49,13 @@ internal sealed partial class ControlCenterForm : Form
         _heading = LabelAt(header, "", 28, 19, -265, 45, 27, true);
         _status = LabelAt(header, "", -260, 25, 230, 34, 13, false, _theme.Subtle);
         _status.TextAlign = ContentAlignment.MiddleRight;
-        var brand = LabelAt(rail, "H", 18, 24, 34, 34, 22, true, Color.White);
-        brand.TextAlign = ContentAlignment.MiddleCenter;
-        brand.BackColor = Color.FromArgb(27, 99, 215);
+        var brand = new Panel { BackColor = _theme.Rail };
+        brand.Paint += (_, e) =>
+        {
+            if (Icon != null)
+                e.Graphics.DrawIcon(Icon, brand.ClientRectangle);
+        };
+        Place(rail, brand, 16, 22, 38, 38);
         LabelAt(rail, "Honor PC Helper", 62, 23, 148, 36, 16, true);
         foreach (var page in Enum.GetValues<CenterPage>())
         {
@@ -107,7 +111,7 @@ internal sealed partial class ControlCenterForm : Form
         var settings = _host.Settings;
         switch (page)
         {
-            case CenterPage.Overview: Overview(choices); break;
+            case CenterPage.Overview: Overview(); break;
             case CenterPage.Battery: Battery(settings.Preferences); break;
             case CenterPage.Profiles: Profiles(choices, settings.Preferences); break;
             case CenterPage.Devices: Devices(choices, settings); break;

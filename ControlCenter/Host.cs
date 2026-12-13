@@ -5,6 +5,14 @@ internal sealed partial class HelperApplicationContext
     private readonly ScreenWarmth _warmth = new();
     private ControlCenterForm? _center;
 
+    internal void RequestPanel()
+    {
+        if (_disposed || _uiDispatcher.IsDisposed)
+            return;
+        try { _uiDispatcher.BeginInvoke(() => ShowControlCenter()); }
+        catch (InvalidOperationException) { }
+    }
+
     private void ShowControlCenter(CenterPage? page = null)
     {
         if (_disposed)
@@ -40,15 +48,15 @@ internal sealed partial class HelperApplicationContext
         return _refreshRate.ApplyAsync("devices");
     }
 
+    Profile? ICenterHost.LastProfile => _profiles.LastApplied;
     DeviceChoices ICenterHost.Choices
     {
         get
         {
             var power = OnAcPower();
-            return new(_profiles.LastApplied,
-                HardwareSettings.PerformanceModeActive, HardwareSettings.HunterModeActive,
+            return new(HardwareSettings.PerformanceModeActive, HardwareSettings.HunterModeActive,
                 HardwareSettings.KeyboardBacklight, HardwareSettings.KeyboardBacklightTimeout,
-                _warmth.Strength, power is bool ac ? CoolingPolicy.Read(ac) : null, power,
+                _warmth.Strength, power,
                 StartupManager.IsEnabled, HardwareSettings.SnippingApp);
         }
     }
@@ -88,6 +96,7 @@ internal sealed partial class HelperApplicationContext
         OnPerformanceSwitched();
     }
     void ICenterHost.SetWarmth(int value) => _warmth.Apply(value);
+    bool? ICenterHost.ReadCooling(bool pluggedIn) => CoolingPolicy.Read(pluggedIn);
     void ICenterHost.SetCooling(bool pluggedIn, bool active)
     {
         if (OnAcPower() != pluggedIn)

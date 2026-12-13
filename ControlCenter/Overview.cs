@@ -7,7 +7,7 @@ internal sealed partial class ControlCenterForm
 {
     private Metric _metric = Metric.Cpu;
 
-    private void Overview(DeviceChoices choices)
+    private void Overview()
     {
         var summary = Card(126);
         summary.Paint += (_, e) => DrawSummary(e.Graphics, summary.ClientSize);
@@ -21,7 +21,7 @@ internal sealed partial class ControlCenterForm
 
         var quick = Card(111);
         Title(quick, T("Быстрый выбор профиля", "Quick profiles", "快捷配置"));
-        ProfileButtons(quick, 52, choices.LastProfile);
+        ProfileButtons(quick, 52);
 
         var graph = Card(335);
         Title(graph, T("Мониторинг", "Live readings", "实时监控"), right: 235);
@@ -57,15 +57,21 @@ internal sealed partial class ControlCenterForm
         SelectMetric(_metric);
     }
 
-    private void ProfileButtons(Surface card, int y, Profile? selected)
+    private void ProfileButtons(Surface card, int y)
     {
         var buttons = Enum.GetValues<Profile>().Select(profile =>
         {
-            var button = new CenterButton(_theme, ProfileService.Name(profile)) { Selected = selected == profile };
+            var button = new CenterButton(_theme, ProfileService.Name(profile));
             button.Click += async (_, _) => await RunAsync(() => _host.ApplyProfileAsync(profile));
             return button;
         }).ToArray();
         Row(card, y, 40, buttons);
+        _refresh.Add(() =>
+        {
+            var selected = _host.LastProfile;
+            foreach (var id in Enum.GetValues<Profile>())
+                buttons[(int)id].Selected = selected == id;
+        });
     }
 
     private void DrawSummary(Graphics g, Size size)
@@ -83,7 +89,7 @@ internal sealed partial class ControlCenterForm
         }
         _theme.Text(g, pct is null ? "—" : $"{pct}%", ring, 19, _theme.Ink, true, TextFormatFlags.HorizontalCenter);
 
-        var cols = data.TaskInstalled ? 3 : 2;
+        var cols = data.TaskInstalled ? 3 : size.Width < U(620) ? 1 : 2;
         var span = (size.Width - U(146) - (data.TaskInstalled ? 0 : U(190))) / cols;
         void Info(int column, string caption, string value, string? detail = null)
         {
@@ -100,12 +106,15 @@ internal sealed partial class ControlCenterForm
             watts is null ? "—" : watts > 0.05 ? T("Зарядка", "Charging", "正在充电")
                 : watts < -0.05 ? T("Разрядка", "Discharging", "正在放电") : T("Без тока", "Idle", "待机"),
             FormatValue(Metric.Power, watts));
-        Info(1, T("Режим", "Mode", "模式"),
-            data.Hunter ? "HUNTER" : data.Performance ? T("Турбо", "Performance", "高性能") : T("Умный", "Smart", "智能"),
+        if (cols >= 2)
+            Info(1, T("Режим", "Mode", "模式"),
+            data.Hunter ? "HUNTER" : data.Performance ? T("Турбо", "Performance", "高性能")
+                : data.Sensors?.PerformanceMode == 0 ? T("Умный", "Smart", "智能") : "—",
             data.Hertz is uint rate ? $"{rate} {T("Гц", "Hz", "Hz")}" : "—");
         if (cols == 3)
         {
-            var range = data.Sensors is { ChargeStart: int a, ChargeEnd: int b } ? $"{a}–{b}%" : "—";
+            var range = data.Sensors is { ChargeStart: int a, ChargeEnd: int b }
+                && new ChargeRange(a, b).IsValid ? $"{a}–{b}%" : "—";
             Info(2, T("Лимит заряда", "Charge range", "充电范围"), range,
                 range == "—" ? T("Нет показаний", "No readings", "无数据") : T("По данным BIOS", "Reported by BIOS", "来自 BIOS"));
         }

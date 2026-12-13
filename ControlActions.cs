@@ -56,6 +56,7 @@ internal sealed partial class HelperApplicationContext
                 if (_disposed)
                     return;
                 UpdateTrayIcon();
+                _lastNotifiedPerformance = HardwareSettings.PerformanceModeActive;
                 if (_preferences.NotifyModes)
                     ShowNotification(L.T("Выбран профиль", "Profile selected", "已选择配置"), ProfileService.Name(profile));
             });

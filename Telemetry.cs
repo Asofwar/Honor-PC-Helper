@@ -5,6 +5,10 @@ internal readonly record struct BatteryHealth(uint? DesignMWh, uint? FullMWh, ui
     internal double? Wear => DesignMWh is > 0 && FullMWh is > 0
         ? Math.Clamp(100d - 100d * FullMWh.Value / DesignMWh.Value, 0, 100)
         : null;
+    internal static double? PowerWatts(long charging, long discharging)
+        => charging is >= 0 and < int.MaxValue && discharging is >= 0 and < int.MaxValue
+            ? (charging - discharging) / 1000.0 : null;
+
     internal static uint? Capacity(uint? value)
         => value is > 0 and < uint.MaxValue ? value : null;
 }

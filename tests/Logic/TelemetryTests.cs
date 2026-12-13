@@ -16,6 +16,17 @@ public sealed class TelemetryTests
     }
 
     [Fact]
+    public void UnknownWmiPowerSentinelsDoNotBecomeLargeValues()
+    {
+        Assert.Equal(-7.5, BatteryHealth.PowerWatts(0, 7500));
+        Assert.Equal(18, BatteryHealth.PowerWatts(18000, 0));
+        Assert.Equal(0, BatteryHealth.PowerWatts(0, 0));
+        Assert.Null(BatteryHealth.PowerWatts(uint.MaxValue, 0));
+        Assert.Null(BatteryHealth.PowerWatts(0, int.MinValue));
+        Assert.Null(BatteryHealth.PowerWatts(0, 0x80000000));
+    }
+
+    [Fact]
     public void HistoryIsBoundedEvenWithDuplicateSamplesAndClockChanges()
     {
         var start = DateTime.UtcNow;

@@ -75,7 +75,7 @@ internal sealed partial class ControlCenterForm
                 18, 107, -18, 60, 13, false, _theme.Subtle);
         }
 
-        if (choices.Cooling is bool active && choices.OnAc is bool ac)
+        if (choices.OnAc is bool ac && _host.ReadCooling(ac) is bool active)
         {
             var cooling = Card(130);
             Title(cooling, ac ? T("Охлаждение от сети", "AC cooling policy", "接电散热策略")

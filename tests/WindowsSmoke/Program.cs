@@ -15,7 +15,7 @@ internal static partial class Program
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            var folder = args.FirstOrDefault();
+            var folder = args.FirstOrDefault() is { } path && !path.StartsWith("--") ? path : null;
             if (folder != null)
                 Directory.CreateDirectory(folder);
             if (!args.Contains("--drivers"))
@@ -23,6 +23,7 @@ internal static partial class Program
                 foreach (var dark in new[] { true, false })
                     Exercise(dark, 96, folder);
                 Exercise(true, 144, folder);
+                ExerciseFirstLaunch(folder);
             }
             ExerciseDrivers(folder);
             Task.Run(ExerciseFileSave).GetAwaiter().GetResult();
@@ -82,7 +83,7 @@ internal static partial class Program
                 foreach (var metric in metrics)
                     metric.PerformClick();
                 pageControls.OfType<CenterButton>().Single(b => b.Text == ProfileService.Name(Profile.Night)).PerformClick();
-                Require(host.Choices.LastProfile == Profile.Night, "Wrong profile");
+                Require(host.LastProfile == Profile.Night, "Wrong profile");
             }
             if (page == CenterPage.Battery)
             {
@@ -132,6 +133,25 @@ internal static partial class Program
         Console.WriteLine($"{theme} {dpi} DPI: 6 pages at two sizes and UI commands OK.");
     }
 
+    private static void ExerciseFirstLaunch(string? folder)
+    {
+        var host = new SimulatedHost { SensorAccess = false };
+        using var form = new ControlCenterForm(host, CenterPage.Overview, false, 96);
+        form.Show();
+        Application.DoEvents();
+        var enable = Descendants(form).OfType<CenterButton>()
+            .Single(b => b.Text == L.T("Включить датчики", "Enable sensors", "启用传感器"));
+        Require(enable.Visible && host.Requests == 0, "Opening the panel requested hardware access");
+        if (folder != null)
+            Capture(form, Path.Combine(folder, "first-launch.png"));
+        enable.PerformClick();
+        Require(host.Requests == 1 && host.SensorAccess, "Sensor access did not follow the explicit click");
+        Require(!Descendants(form).OfType<CenterButton>().Any(b => b.Visible && b.Text == enable.Text),
+            "Enable control did not disappear after granting access");
+        form.Close();
+        Console.WriteLine("First launch: no implicit authorization, explicit enable OK.");
+    }
+
     private static void Capture(Form form, string path)
     {
         form.Refresh();
@@ -150,7 +170,8 @@ internal sealed class SimulatedHost : ICenterHost
     public SettingsBackup Settings { get; private set; } = new(1,
         new() { Profiles = new() { Enabled = true, UseNightHours = true } },
         false, 18, 7, KeyboardBacklightLevel.Low, true, 60, 120, true);
-    public DeviceChoices Choices { get; private set; } = new(Profile.Work, false, false, KeyboardBacklightLevel.Low, 30, 0, true, true, true, null);
+    public Profile? LastProfile { get; private set; } = Profile.Work;
+    public DeviceChoices Choices { get; private set; } = new(false, false, KeyboardBacklightLevel.Low, 30, 0, true, true, null);
 
     internal Readings Sample(int i)
     {
@@ -168,18 +189,31 @@ internal sealed class SimulatedHost : ICenterHost
             PluggedInHz = ac, SkipFullScreen = skipFullScreen };
         return Task.CompletedTask;
     }
-    public Task<Readings> SampleAsync(bool requestAccess) => Task.FromResult(Sample(60));
+    internal bool SensorAccess { get; set; } = true;
+    internal int Requests { get; private set; }
+
+    public Task<Readings> SampleAsync(bool requestAccess)
+    {
+        if (requestAccess)
+        {
+            Requests++;
+            SensorAccess = true;
+        }
+        return Task.FromResult(SensorAccess ? Sample(60) :
+            new Readings(42, false, -7.2, null, 60, false, false, false));
+    }
     public Task<BatteryHealth> ReadHealthAsync() => Task.FromResult(new BatteryHealth(75000, 70400, 124));
     public void Save(ControlPreferences preferences) => Settings = Settings with { Preferences = preferences };
     public Task ImportAsync(SettingsBackup settings) { Settings = settings; return Task.CompletedTask; }
     public Task SetChargeAsync(ChargeRange range) { ChargeState = (range, null); return Task.CompletedTask; }
     public (ChargeRange? Range, TopUp? Temporary) ChargeState { get; private set; } = (new ChargeRange(60, 80), null);
     public Task ToggleTopUpAsync(TopUp? expected) => Task.CompletedTask;
-    public Task ApplyProfileAsync(Profile profile) { Choices = Choices with { LastProfile = profile }; return Task.CompletedTask; }
+    public Task ApplyProfileAsync(Profile profile) { LastProfile = profile; return Task.CompletedTask; }
     public Task SetKeyboardAsync(KeyboardBacklightLevel level, ushort timeout) => Task.CompletedTask;
     public Task SetPerformanceAsync(bool target) => Task.CompletedTask;
     public void SetWarmth(int value) => Choices = Choices with { Warmth = value };
-    public void SetCooling(bool pluggedIn, bool active) => Choices = Choices with { Cooling = active };
+    public bool? ReadCooling(bool pluggedIn) => true;
+    public void SetCooling(bool pluggedIn, bool active) { }
     public void ChooseTool(string path) => Choices = Choices with { ScreenshotTool = path };
     public void NightLight() { }
     public void Drivers() => OpenedDrivers = true;
