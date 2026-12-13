@@ -1,5 +1,7 @@
 # Verification
 
+[Проверка на MagicBook по-русски](README.ru.md)
+
 Run `.\build.ps1` in PowerShell with the .NET 10 SDK. Each build runs the logic tests. Windows builds also run the WinForms checks in Russian, English and Simplified Chinese before packaging. The packaged executable is passed through the app’s own update validator. You can run the suites independently.
 
 ```powershell
